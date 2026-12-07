@@ -1,3 +1,6 @@
+using NUnit.Framework;
+using sem_1_lab_04_event_log;
+
 namespace sem_1_lab_04_tests;
 
 public class Tests
@@ -67,8 +70,18 @@ public class Tests
         [Test]
         public void GetServerStatus_ReturnsCriticalWhenFatalServerEntryExists()
         {
-            Assert.That(Program.GetServerStatus(_entries),
-                Is.EqualTo("КРИТИЧЕСКАЯ ОШИБКА: сервер остановлен"));
+            LogEntry[] testEntries = new LogEntry[]
+            {
+                new LogEntry {
+                Level = "Fatal",
+                Category = "Server",
+                Message = "2 сентября сервер остановился из-за недоступной базы данных."
+                }
+            };
+
+            string result = Program.GetServerStatus(testEntries);
+
+            Assert.That(result, Is.EqualTo("КРИТИЧЕСКАЯ ОШИБКА: сервер остановлен: 2 сентября сервер остановился из-за недоступной базы данных."));
         }
     }
 
